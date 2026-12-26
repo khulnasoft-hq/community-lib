@@ -36,9 +36,8 @@ jobs:
         with:
           repository: khulnasoft-hq/community-lib
           ref: main
-          path: community-lib
       - name: Create incident discussion
-        uses: ./community-lib/actions/create-incident-discussion
+        uses: ./actions/create-incident-discussion
         with:
           owner: ${{ inputs.owner }}
           repo: ${{ inputs.repo }}

@@ -31,9 +31,8 @@ jobs:
         with:
           repository: khulnasoft-hq/community-lib
           ref: main
-          path: community-lib
       - name: Check discussion sources
-        uses: ./community-lib/actions/check-discussion-sources
+        uses: ./actions/check-discussion-sources
         with:
           owner: ${{ inputs.owner }}
           repo: ${{ inputs.repo }}

@@ -25,9 +25,8 @@ jobs:
         with:
           repository: khulnasoft-hq/community-lib
           ref: main
-          path: community-lib
       - name: Label discussions
-        uses: ./community-lib/actions/discussion-type-labeler
+        uses: ./actions/discussion-type-labeler
         with:
           owner: ${{ inputs.owner }}
           repo: ${{ inputs.repo }}

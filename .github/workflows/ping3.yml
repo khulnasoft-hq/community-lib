@@ -1,0 +1,14 @@
+name: Ping3 (Reusable)
+on:
+  workflow_call:
+    inputs:
+      owner:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "pong ${{ inputs.owner }}"

@@ -1,0 +1,42 @@
+name: Discussion Source Check (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      owner:
+        required: true
+        type: string
+      repo:
+        required: true
+        type: string
+      max-discussions:
+        required: false
+        type: string
+        default: "20"
+      max-links:
+        required: false
+        type: string
+        default: "10"
+
+permissions:
+  contents: read
+  discussions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout community-lib
+        uses: actions/checkout@v4
+        with:
+          repository: khulnasoft-hq/community-lib
+          ref: main
+          path: community-lib
+      - name: Check discussion sources
+        uses: ./community-lib/actions/check-discussion-sources
+        with:
+          owner: ${{ inputs.owner }}
+          repo: ${{ inputs.repo }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          max-discussions: ${{ inputs.max-discussions }}
+          max-links: ${{ inputs.max-links }}

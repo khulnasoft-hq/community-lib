@@ -1,0 +1,20 @@
+name: Discussion Type Labeler
+description: Auto-label discussions by category and title keywords (type:*, incident, type:bug).
+inputs:
+  owner:
+    description: Repository owner (org or user)
+    required: true
+  repo:
+    description: Repository name
+    required: true
+  github-token:
+    description: Token with repo scope (contents + discussions write)
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Run discussion labeler
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: bash "${{ github.action_path }}/../../scripts/discussion-labeler.sh" "${{ inputs.owner }}" "${{ inputs.repo }}"

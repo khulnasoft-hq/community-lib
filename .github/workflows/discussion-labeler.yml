@@ -1,0 +1,34 @@
+name: Discussion Type Labeler (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      owner:
+        description: Repository owner
+        required: true
+        type: string
+      repo:
+        description: Repository name
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout community-lib
+        uses: actions/checkout@v4
+        with:
+          repository: khulnasoft-hq/community-lib
+          ref: main
+          path: community-lib
+      - name: Label discussions
+        uses: ./community-lib/actions/discussion-type-labeler
+        with:
+          owner: ${{ inputs.owner }}
+          repo: ${{ inputs.repo }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}

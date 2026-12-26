@@ -1,0 +1,36 @@
+name: Create Incident Discussion
+description: Publish an incident report as an Announcements discussion with severity/status labels.
+inputs:
+  owner:
+    description: Repository owner
+    required: true
+  repo:
+    description: Repository name
+    required: true
+  title:
+    description: Incident title (short)
+    required: true
+  severity:
+    description: SEV1 | SEV2 | SEV3 | SEV4
+    required: true
+  summary:
+    description: Incident summary (markdown supported)
+    required: true
+  status:
+    description: investigating | identified | monitoring | resolved
+    required: false
+    default: investigating
+  github-token:
+    description: Token with repo scope
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Create incident discussion
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: >-
+        bash "${{ github.action_path }}/../../scripts/create-incident-discussion.sh"
+        "${{ inputs.owner }}" "${{ inputs.repo }}" "${{ inputs.title }}"
+        "${{ inputs.severity }}" "${{ inputs.summary }}" "${{ inputs.status }}"

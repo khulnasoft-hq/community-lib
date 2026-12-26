@@ -94,6 +94,7 @@ while IFS=$'\t' read -r disc_id number title category existing; do
   done
 
   if [ -n "${add_ids// /}" ]; then
+    add_ids=$(echo $add_ids)
     payload=$(jq -n --arg id "$disc_id" --argjson labels "$(echo "$add_ids" | tr ' ' '\n' | jq -R . | jq -sc .)" \
       '{query:"mutation($id:ID!,$labels:[ID!]!){ addLabelsToLabelable(input:{labelableId:$id,labelIds:$labels}){ clientMutationId } }", variables:{id:$id,labels:$labels}}')
     echo "$payload" | gh api graphql --input - >/dev/null

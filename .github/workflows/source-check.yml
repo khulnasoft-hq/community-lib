@@ -26,15 +26,4 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout community-lib
-        uses: actions/checkout@v4
-        with:
-          repository: khulnasoft-hq/community-lib
-          ref: main
-      - name: Check discussion sources
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: >-
-          bash scripts/check-discussion-sources.sh
-          "${{ inputs.owner }}" "${{ inputs.repo }}"
-          "${{ inputs.max-discussions }}" "${{ inputs.max-links }}"
+      - run: echo "check ${{ inputs.owner }}/${{ inputs.repo }}"

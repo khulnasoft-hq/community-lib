@@ -28,7 +28,4 @@ jobs:
     steps:
       - name: Checkout community-lib
         uses: actions/checkout@v4
-        with:
-          repository: khulnasoft-hq/community-lib
-          ref: main
       - run: echo "check ${{ inputs.owner }}/${{ inputs.repo }}"

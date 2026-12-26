@@ -34,7 +34,6 @@ jobs:
       - name: Check discussion sources
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
         run: >-
           bash scripts/check-discussion-sources.sh
           "${{ inputs.owner }}" "${{ inputs.repo }}"

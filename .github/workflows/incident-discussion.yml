@@ -37,12 +37,9 @@ jobs:
           repository: khulnasoft-hq/community-lib
           ref: main
       - name: Create incident discussion
-        uses: ./actions/create-incident-discussion
-        with:
-          owner: ${{ inputs.owner }}
-          repo: ${{ inputs.repo }}
-          title: ${{ inputs.title }}
-          severity: ${{ inputs.severity }}
-          summary: ${{ inputs.summary }}
-          status: ${{ inputs.status }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          bash scripts/create-incident-discussion.sh
+          "${{ inputs.owner }}" "${{ inputs.repo }}" "${{ inputs.title }}"
+          "${{ inputs.severity }}" "${{ inputs.summary }}" "${{ inputs.status }}"

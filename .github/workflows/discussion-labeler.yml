@@ -26,8 +26,6 @@ jobs:
           repository: khulnasoft-hq/community-lib
           ref: main
       - name: Label discussions
-        uses: ./actions/discussion-type-labeler
-        with:
-          owner: ${{ inputs.owner }}
-          repo: ${{ inputs.repo }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/discussion-labeler.sh "${{ inputs.owner }}" "${{ inputs.repo }}"

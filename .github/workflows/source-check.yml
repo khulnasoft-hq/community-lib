@@ -32,10 +32,10 @@ jobs:
           repository: khulnasoft-hq/community-lib
           ref: main
       - name: Check discussion sources
-        uses: ./actions/check-discussion-sources
-        with:
-          owner: ${{ inputs.owner }}
-          repo: ${{ inputs.repo }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          max-discussions: ${{ inputs.max-discussions }}
-          max-links: ${{ inputs.max-links }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
+        run: >-
+          bash scripts/check-discussion-sources.sh
+          "${{ inputs.owner }}" "${{ inputs.repo }}"
+          "${{ inputs.max-discussions }}" "${{ inputs.max-links }}"
